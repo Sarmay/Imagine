@@ -139,7 +139,7 @@
       ],
       "target": [
         {
-          "target": "snap",
+          "target": "deb",
           "arch": [
             "x64"
           ]
