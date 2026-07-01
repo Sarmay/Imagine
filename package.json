@@ -3,10 +3,10 @@
   "private": true,
   "version": "0.7.7",
   "description": "PNG/JPEG optimization app",
-  "homepage": "https://github.com/meowtec/Imagine",
+  "homepage": "https://github.com/Sarmay/Imagine",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/meowtec/Imagine.git"
+    "url": "git+https://github.com/Sarmay/Imagine.git"
   },
   "main": "./lib/bootstrap.js",
   "scripts": {
@@ -103,7 +103,9 @@
     "appId": "com.meowtec.imagine.app",
     "publish": [
       {
-        "provider": "github"
+        "provider": "github",
+        "owner": "Sarmay",
+        "repo": "Imagine"
       }
     ],
     "mac": {
@@ -135,7 +137,11 @@
     "linux": {
       "category": "Graphics",
       "publish": [
-        "github"
+        {
+          "provider": "github",
+          "owner": "Sarmay",
+          "repo": "Imagine"
+        }
       ],
       "target": [
         {
