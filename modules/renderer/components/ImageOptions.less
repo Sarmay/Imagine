@@ -1,0 +1,148 @@
+@primary-color: #3b82f6;
+@border-color: #e5e7eb;
+@bg-light: #f9fafb;
+@text-secondary: #6b7280;
+@radius: 8px;
+
+.image-options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.image-options {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  > div:first-child {
+    min-width: 48px;
+    font-size: 14px;
+    color: var(--text-secondary, @text-secondary);
+  }
+
+  .ranger {
+    flex: 1;
+  }
+
+  .percent-symbol {
+    margin-left: 4px;
+    color: var(--text-secondary, @text-secondary);
+  }
+}
+
+.resize-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg-light, @bg-light);
+  border-radius: @radius;
+  border: 1px solid var(--border-color, @border-color);
+
+  .resize-header {
+    display: flex;
+    align-items: center;
+  }
+
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary, #1f2937);
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: @primary-color;
+      cursor: pointer;
+    }
+  }
+
+  .resize-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color, @border-color);
+  }
+
+  .resize-size {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    input[type="number"] {
+      flex: 1;
+      height: 36px;
+      padding: 0 12px;
+      font-size: 14px;
+      border: 1px solid var(--border-color, @border-color);
+      border-radius: 6px;
+      background: white;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+      &:focus {
+        outline: none;
+        border-color: @primary-color;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+      }
+
+      &::placeholder {
+        color: var(--text-secondary, @text-secondary);
+      }
+
+      &::-webkit-inner-spin-button,
+      &::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+    }
+
+    .size-separator {
+      color: var(--text-secondary, @text-secondary);
+      font-size: 16px;
+      user-select: none;
+    }
+  }
+
+  .resize-mode {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text-secondary, @text-secondary);
+      transition: color 0.15s ease;
+
+      input[type="radio"] {
+        width: 16px;
+        height: 16px;
+        accent-color: @primary-color;
+        cursor: pointer;
+      }
+
+      &:has(input:checked) {
+        color: @primary-color;
+        font-weight: 500;
+      }
+
+      &:hover:not(:has(input:checked)) {
+        color: var(--text-primary, #1f2937);
+      }
+
+      &:has(input:disabled) {
+        cursor: default;
+        opacity: 0.45;
+      }
+    }
+  }
+}

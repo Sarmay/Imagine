@@ -1,0 +1,37 @@
+@keyframes task-empty {
+  from {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.task-list-container {
+  position: relative;
+  flex: 1;
+  height: 0;
+}
+
+.task-list > div {
+  position: relative;
+  top: 10px;
+  left: 10px;
+  padding-bottom: 10px;
+}
+
+.task-empty {
+  display: block;
+  color: #ccc;
+  text-align: center;
+  padding: 40px;
+  padding-top: 200px;
+  font-size: 30px;
+
+  > span {
+    animation: task-empty ease .2s;
+    display: inline-block;
+  }
+}

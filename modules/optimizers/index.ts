@@ -1,0 +1,82 @@
+import { spawn } from 'child-process-promise'
+import * as bins from './bin'
+import { IOptimizeOptions } from '../common/types'
+
+const createEnv = () => ({
+  ...process.env,
+  LD_LIBRARY_PATH: bins.basePath,
+} as NodeJS.ProcessEnv)
+
+export type IOptimizeMethod = (
+  input: string,
+  output: string,
+  options: IOptimizeOptions,
+) => Promise<{ stdout: string; stderr: string }>
+
+export const mozjpeg: IOptimizeMethod = (
+  input,
+  output,
+  options,
+) => {
+  const { quality = 70 } = options
+
+  const spawnArgs = [
+    '-quality',
+    quality.toString(),
+    '-outfile',
+    output,
+    input,
+  ]
+
+  return spawn(bins.mozjpeg, spawnArgs, {
+    capture: ['stdout', 'stderr'],
+    env: createEnv(),
+  }).catch((e) => {
+    throw new Error(`${e.message}\n${e.stderr}`)
+  })
+}
+
+export const pngquant: IOptimizeMethod = (
+  input,
+  output,
+  options,
+) => {
+  const { color = 256 } = options
+
+  const spawnArgs = [
+    color.toString(),
+    input,
+    '-o',
+    output,
+  ]
+
+  return spawn(bins.pngquant, spawnArgs, {
+    capture: ['stdout', 'stderr'],
+    env: createEnv(),
+  }).catch((e) => {
+    throw new Error(`${e.message}\n${e.stderr}`)
+  })
+}
+
+export const cwebp: IOptimizeMethod = (
+  input,
+  output,
+  options,
+) => {
+  const { quality = 80 } = options
+
+  const spawnArgs = [
+    '-q',
+    quality.toString(),
+    input,
+    '-o',
+    output,
+  ]
+
+  return spawn(bins.cwebp, spawnArgs, {
+    capture: ['stdout', 'stderr'],
+    env: createEnv(),
+  }).catch((e) => {
+    throw new Error(`${e.message}\n${e.stderr}`)
+  })
+}
