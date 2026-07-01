@@ -5,6 +5,10 @@ const normalizeDimension = (value?: number) => (
   value && value > 0 ? Math.round(value) : undefined
 )
 
+const normalizeRatio = (value?: number) => (
+  value && value > 0 ? value : undefined
+)
+
 const resize = async (
   sourcePath: string,
   destPath: string,
@@ -12,9 +16,10 @@ const resize = async (
 ): Promise<void> => {
   const width = normalizeDimension(options.width)
   const height = normalizeDimension(options.height)
+  const ratio = normalizeRatio(options.ratio)
   const { mode = ResizeMode.SCALE } = options
 
-  if (!width && !height) {
+  if (!ratio && !width && !height) {
     return
   }
 
@@ -52,7 +57,13 @@ const resize = async (
 
     case ResizeMode.SCALE:
     default: {
-      processedImage = image.resize(width || Jimp.AUTO, height || Jimp.AUTO)
+      if (ratio) {
+        const scaledWidth = Math.max(1, Math.round(originalWidth * (ratio / 100)))
+        const scaledHeight = Math.max(1, Math.round(originalHeight * (ratio / 100)))
+        processedImage = image.resize(scaledWidth, scaledHeight)
+      } else {
+        processedImage = image.resize(width || Jimp.AUTO, height || Jimp.AUTO)
+      }
       break
     }
   }

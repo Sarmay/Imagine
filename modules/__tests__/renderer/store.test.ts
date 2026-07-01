@@ -119,7 +119,7 @@ test('task update options', () => {
 test('task update export preserves resize options', () => {
   const store = createStore()
   const resize = {
-    width: 300,
+    ratio: 50,
     mode: ResizeMode.SCALE,
   }
 

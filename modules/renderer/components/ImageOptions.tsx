@@ -51,15 +51,49 @@ export default class ImageOptions extends PureComponent<ImageOptionsProps, Empty
     })
   }
 
-  handleResizeModeChange = (mode: ResizeMode) => {
+  handleResizeRatioChange = (value: string) => {
     const currentResize = this.props.options.resize || { mode: ResizeMode.SCALE }
+    const newResize: IResizeOptions = {
+      ...currentResize,
+      mode: ResizeMode.SCALE,
+    }
+    const parsed = Number.parseFloat(value)
+
+    if (Number.isFinite(parsed) && parsed > 0) {
+      newResize.ratio = Math.min(parsed, 1000)
+    } else {
+      delete newResize.ratio
+    }
+
+    delete newResize.width
+    delete newResize.height
 
     this.props.onChange({
       ...this.props.options,
-      resize: {
-        ...currentResize,
-        mode,
-      },
+      resize: newResize,
+    })
+  }
+
+  handleResizeModeChange = (mode: ResizeMode) => {
+    const currentResize = this.props.options.resize || { mode: ResizeMode.SCALE }
+    const newResize: IResizeOptions = {
+      ...currentResize,
+      mode,
+    }
+
+    if (mode === ResizeMode.SCALE) {
+      newResize.ratio = currentResize.ratio || 100
+      delete newResize.width
+      delete newResize.height
+    } else {
+      newResize.width = currentResize.width || 1920
+      newResize.height = currentResize.height || 1080
+      delete newResize.ratio
+    }
+
+    this.props.onChange({
+      ...this.props.options,
+      resize: newResize,
     })
   }
 
@@ -73,8 +107,7 @@ export default class ImageOptions extends PureComponent<ImageOptionsProps, Empty
       this.props.onChange({
         ...this.props.options,
         resize: {
-          width: 1920,
-          height: 1080,
+          ratio: 100,
           mode: ResizeMode.SCALE,
         },
       })
@@ -85,7 +118,7 @@ export default class ImageOptions extends PureComponent<ImageOptionsProps, Empty
     const hasResize = !!this.props.options.resize
     const resize = this.props.options.resize || { mode: ResizeMode.SCALE }
     const resizeMode = resize.mode || ResizeMode.SCALE
-    const canUseBoxModes = !!(resize.width && resize.height)
+    const isScaleMode = resizeMode === ResizeMode.SCALE
 
     return (
       <div className="image-options resize-section">
@@ -103,25 +136,40 @@ export default class ImageOptions extends PureComponent<ImageOptionsProps, Empty
 
         {hasResize && (
           <div className="resize-content">
-            <div className="resize-size">
-              <input
-                type="number"
-                min="1"
-                max="10000"
-                value={resize.width || ''}
-                onChange={(e) => this.handleResizeNumberChange('width', e.target.value)}
-                placeholder={__('width')}
-              />
-              <span className="size-separator">×</span>
-              <input
-                type="number"
-                min="1"
-                max="10000"
-                value={resize.height || ''}
-                onChange={(e) => this.handleResizeNumberChange('height', e.target.value)}
-                placeholder={__('height')}
-              />
-            </div>
+            {isScaleMode ? (
+              <div className="resize-ratio">
+                <input
+                  type="number"
+                  min="1"
+                  max="1000"
+                  step="1"
+                  value={resize.ratio || ''}
+                  onChange={(e) => this.handleResizeRatioChange(e.target.value)}
+                  placeholder={__('ratio')}
+                />
+                <span className="ratio-symbol">%</span>
+              </div>
+            ) : (
+              <div className="resize-size">
+                <input
+                  type="number"
+                  min="1"
+                  max="10000"
+                  value={resize.width || ''}
+                  onChange={(e) => this.handleResizeNumberChange('width', e.target.value)}
+                  placeholder={__('width')}
+                />
+                <span className="size-separator">×</span>
+                <input
+                  type="number"
+                  min="1"
+                  max="10000"
+                  value={resize.height || ''}
+                  onChange={(e) => this.handleResizeNumberChange('height', e.target.value)}
+                  placeholder={__('height')}
+                />
+              </div>
+            )}
 
             <div className="resize-mode">
               <label className="radio-label" htmlFor={`${this.inputIdPrefix}-scale`}>
@@ -129,7 +177,7 @@ export default class ImageOptions extends PureComponent<ImageOptionsProps, Empty
                   id={`${this.inputIdPrefix}-scale`}
                   type="radio"
                   name={this.resizeModeName}
-                  checked={resizeMode === ResizeMode.SCALE || !canUseBoxModes}
+                  checked={isScaleMode}
                   onChange={() => this.handleResizeModeChange(ResizeMode.SCALE)}
                 />
                 <span>{__('scale')}</span>
@@ -139,8 +187,7 @@ export default class ImageOptions extends PureComponent<ImageOptionsProps, Empty
                   id={`${this.inputIdPrefix}-stretch`}
                   type="radio"
                   name={this.resizeModeName}
-                  checked={canUseBoxModes && resizeMode === ResizeMode.STRETCH}
-                  disabled={!canUseBoxModes}
+                  checked={resizeMode === ResizeMode.STRETCH}
                   onChange={() => this.handleResizeModeChange(ResizeMode.STRETCH)}
                 />
                 <span>{__('stretch')}</span>
@@ -150,8 +197,7 @@ export default class ImageOptions extends PureComponent<ImageOptionsProps, Empty
                   id={`${this.inputIdPrefix}-crop`}
                   type="radio"
                   name={this.resizeModeName}
-                  checked={canUseBoxModes && resizeMode === ResizeMode.CROP}
-                  disabled={!canUseBoxModes}
+                  checked={resizeMode === ResizeMode.CROP}
                   onChange={() => this.handleResizeModeChange(ResizeMode.CROP)}
                 />
                 <span>{__('crop')}</span>

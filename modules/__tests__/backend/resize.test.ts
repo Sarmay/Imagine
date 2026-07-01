@@ -27,6 +27,21 @@ test('resize with width only preserves aspect ratio', async () => {
   await fs.remove(target)
 })
 
+test('resize with ratio scales both dimensions', async () => {
+  const target = createTargetPath('ratio')
+
+  await resize(source, target, {
+    ratio: 50,
+    mode: ResizeMode.SCALE,
+  })
+
+  const image = await Jimp.read(target)
+  expect(image.getWidth()).toBe(300)
+  expect(image.getHeight()).toBe(300)
+
+  await fs.remove(target)
+})
+
 test('crop resize fills the target size', async () => {
   const target = createTargetPath('crop')
 

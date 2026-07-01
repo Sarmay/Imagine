@@ -46,6 +46,15 @@ class App {
     }
   }
 
+  getLaunchFiles(argv: string[]) {
+    const appPath = path.resolve(app.getAppPath())
+
+    return argv.slice(1).filter((arg) => {
+      if (!arg || arg.startsWith('-')) return false
+      return path.resolve(arg) !== appPath
+    })
+  }
+
   registerProtocol() {
     protocol.registerFileProtocol('imagine', (request, callback) => {
       const url = request.url.replace('imagine://', '')
@@ -61,7 +70,7 @@ class App {
     const win = this.getMainWindow()
     win?.focus()
 
-    this.receiveFiles(argv.slice(1))
+    this.receiveFiles(this.getLaunchFiles(argv))
   }
 
   getMainWindow() {

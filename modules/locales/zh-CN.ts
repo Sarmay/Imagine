@@ -24,6 +24,7 @@ export default {
   resize: '调整尺寸',
   width: '宽度',
   height: '高度',
+  ratio: '比例',
   scale: '按比例缩放',
   stretch: '拉伸填充',
   crop: '居中裁剪',

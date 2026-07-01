@@ -2,6 +2,7 @@ import store from '../store/store'
 import {
   IpcChannel,
   IImageFile,
+  IOptimizeRequest,
   SaveType,
   ITaskItem,
 } from '../../common/types'
@@ -13,6 +14,8 @@ export const fileAdd = (files: string[]) => imagineAPI.ipcSend(IpcChannel.FILE_A
 export const fileSelect = () => imagineAPI.ipcSend(IpcChannel.FILE_SELECT, null)
 
 export const fileSave = (images: IImageFile[], type: SaveType) => imagineAPI.ipcSend(IpcChannel.SAVE, { images, type })
+
+export const optimize = (request: IOptimizeRequest) => imagineAPI.optimize(request)
 
 export const fileSaveAll = (type: SaveType) => {
   const images = cleanupArray(

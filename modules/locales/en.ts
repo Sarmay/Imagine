@@ -24,6 +24,7 @@ export default {
   resize: 'Resize',
   width: 'Width',
   height: 'Height',
+  ratio: 'Ratio',
   scale: 'Scale',
   stretch: 'Stretch',
   crop: 'Crop',

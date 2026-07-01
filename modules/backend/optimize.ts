@@ -35,7 +35,7 @@ const optimize = async (
   } catch (err) {
     let intermediatePath = sourcePath
 
-    if (options.resize && (options.resize.width || options.resize.height)) {
+    if (options.resize && (options.resize.ratio || options.resize.width || options.resize.height)) {
       const resizeId = fu.md5(`${image.id}-resize-${JSON.stringify(options.resize)}`)
       intermediatePath = path.join(fu.tmpdir, `${resizeId}.${exportExt}`)
       await resize(sourcePath, intermediatePath, options.resize)

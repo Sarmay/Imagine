@@ -61,6 +61,7 @@ export enum ResizeMode {
 }
 
 export interface IResizeOptions {
+  ratio?: number
   width?: number
   height?: number
   mode?: ResizeMode

@@ -70,7 +70,8 @@
     border-top: 1px solid var(--border-color, @border-color);
   }
 
-  .resize-size {
+  .resize-size,
+  .resize-ratio {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -105,6 +106,13 @@
     .size-separator {
       color: var(--text-secondary, @text-secondary);
       font-size: 16px;
+      user-select: none;
+    }
+
+    .ratio-symbol {
+      min-width: 18px;
+      color: var(--text-secondary, @text-secondary);
+      font-size: 14px;
       user-select: none;
     }
   }

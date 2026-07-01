@@ -1,4 +1,6 @@
-import { contextBridge, ipcRenderer, shell } from 'electron'
+import {
+  contextBridge, ipcRenderer, shell, webUtils,
+} from 'electron'
 import logger from 'electron-log'
 import { IpcChannel } from '../common/types'
 import { createAsyncCall } from './async-call/renderer'
@@ -13,6 +15,9 @@ const imagineAPI: ImagineAPI = {
     ipcRenderer.on(channel, (event, payload) => listener(payload))
   },
   optimize: createAsyncCall(IpcChannel.OPTIMIZE),
+  getPathForFile(file: File) {
+    return webUtils.getPathForFile(file)
+  },
   openExternal: shell.openExternal,
 }
 

@@ -33,15 +33,20 @@ class App extends PureComponent<Record<string, never>, { onion: number }> {
   }
 
   handleDragDrop = (e: DragEvent<HTMLDivElement>) => {
+    prevent(e)
+
     this.setState({
       onion: 0,
     })
 
     const files = Array.from(e.dataTransfer.files)
-      .filter((file) => !file.type || /png|jpeg/.test(file.type))
-      .map((file) => (file as unknown as { path: string }).path)
+      .filter((file) => !file.type || /^image\/(?:png|jpe?g|webp)$/.test(file.type))
+      .map((file) => window.imagineAPI?.getPathForFile(file))
+      .filter((file): file is string => !!file)
 
-    apis.fileAdd(files)
+    if (files.length) {
+      apis.fileAdd(files)
+    }
   }
 
   render() {

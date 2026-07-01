@@ -8,5 +8,6 @@ export interface ImagineAPI {
   ipcSend<T extends keyof RendererIpcPayload>(channel: T, payload: RendererIpcPayload[T]): void
   ipcListen<T extends keyof MainIpcPayload>(channel: T, listener: (payload: MainIpcPayload[T]) => void): void
   optimize: AsyncCall<IOptimizeRequest, IImageFile>
+  getPathForFile(file: File): string
   openExternal(link: string): void;
 }

@@ -2,6 +2,7 @@ import { Store } from 'redux'
 import { debounce } from 'lodash'
 import { TaskStatus, IState } from '../../common/types'
 import actions from './actionCreaters'
+import * as apis from '../apis'
 import { imagineAPI } from '../../bridge/web'
 
 const maxRunningNum = Math.max((navigator.hardwareConcurrency || 2) - 1, 1)
@@ -41,7 +42,7 @@ export default class JobRunner {
 
       try {
         store.dispatch(actions.taskOptimizeStart(task.id))
-        const optimized = await imagineAPI.optimize(task)
+        const optimized = await apis.optimize(task)
         store.dispatch(actions.taskOptimizeSuccess(task.id, optimized))
       } catch (err) {
         imagineAPI?.logger.error(err)

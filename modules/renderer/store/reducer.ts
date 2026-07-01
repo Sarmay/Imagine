@@ -11,6 +11,8 @@ import {
   IState,
   IGlobals,
   IDefaultOptions,
+  IResizeOptions,
+  ResizeMode,
 } from '../../common/types'
 import {
   ACTIONS,
@@ -45,7 +47,50 @@ export const createOptimizeOptions = (ext: SupportedExt) => {
   return optimizeOptions
 }
 
+function normalizeResizeOptions(resize?: IResizeOptions) {
+  if (!resize) return resize
+
+  const mode = resize.mode || ResizeMode.SCALE
+  if (mode !== ResizeMode.SCALE) return resize
+
+  const normalized: IResizeOptions = {
+    ...resize,
+    ratio: resize.ratio || 100,
+    mode: ResizeMode.SCALE,
+  }
+
+  delete normalized.width
+  delete normalized.height
+
+  return normalized
+}
+
+function normalizeDefaultOptions(defaultOptions?: Partial<IDefaultOptions>): IDefaultOptions {
+  const normalizeOptions = (ext: SupportedExt) => {
+    const options = {
+      ...createOptimizeOptions(ext),
+      ...defaultOptions?.[ext],
+    }
+    const resize = normalizeResizeOptions(options.resize)
+
+    if (resize) {
+      options.resize = resize
+    } else {
+      delete options.resize
+    }
+
+    return options
+  }
+
+  return {
+    png: normalizeOptions(SupportedExt.png),
+    jpg: normalizeOptions(SupportedExt.jpg),
+    webp: normalizeOptions(SupportedExt.webp),
+  }
+}
+
 const savedOptions = storage.getOptions()
+const initialDefaultOptions = normalizeDefaultOptions(savedOptions?.defaultOptions)
 
 function updateTaskList(state: IState, updater: (task: Tasks) => Tasks): IState {
   return {
@@ -230,11 +275,6 @@ export default handleActions<IState, any>({
   tasks: [],
   globals: {
     optionsVisible: false,
-    defaultOptions: {
-      png: createOptimizeOptions(SupportedExt.png),
-      jpg: createOptimizeOptions(SupportedExt.jpg),
-      webp: createOptimizeOptions(SupportedExt.webp),
-    },
-    ...savedOptions,
+    defaultOptions: initialDefaultOptions,
   },
 }) as Reducer<IState, any>
